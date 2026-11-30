@@ -479,25 +479,26 @@ def generate_btc_pacman_svg(
     neon_cyan = "#00F5D4" if dark else "#0284c7"
 
     if dark:
+        # Authentic GitHub green contribution palette ("ijo-ijo GitHub")
         level_colors = {
             0: "#161b22",
             1: "#0e4429",
             2: "#006d32",
-            3: "#d97706",
-            4: "#F7931A",
+            3: "#26a641",
+            4: "#39d353",
         }
-        pellet_color = "#334155"
-        eaten_bg = "#11161f"
+        eaten_bg = "#161b22"
+        trail_dot = "#1f2937"
     else:
         level_colors = {
             0: "#ebedf0",
             1: "#9be9a8",
             2: "#40c463",
-            3: "#f59e0b",
-            4: "#F7931A",
+            3: "#30a14e",
+            4: "#216e39",
         }
-        pellet_color = "#cbd5e1"
-        eaten_bg = "#f1f5f9"
+        eaten_bg = "#ebedf0"
+        trail_dot = "#d1d5db"
 
     num_cols = len(weeks)
     num_rows = 7
@@ -514,69 +515,148 @@ def generate_btc_pacman_svg(
             offset_y + r * pitch + cell_size / 2.0,
         )
 
-    # Classic serpentine Pac-Man sweep path across all 7 rows
-    waypoints: list[tuple[float, float, str]] = []
+    # ── Smart Hunter Pathfinding (like Platane/snk — actively chases green GitHub commits!) ──
+    active_cells: dict[tuple[int, int], int] = {}
+    for c, col in enumerate(weeks):
+        for r, cell in enumerate(col):
+            if cell["level"] > 0:
+                active_cells[(c, r)] = cell["level"]
+
+    # Build grid cell step-by-step path hunting nearest green contribution square
+    remaining = set(active_cells.keys())
+    grid_steps: list[tuple[int, int]] = []
+
+    if remaining:
+        # Start on the leftmost green square's row, entering from col 0
+        first_target = min(remaining, key=lambda p: (p[0], p[1]))
+        cur_c, cur_r = 0, first_target[1]
+        grid_steps.append((cur_c, cur_r))
+        remaining.discard((cur_c, cur_r))
+
+        while remaining:
+            # Nearest-neighbor with gentle horizontal flow bias so movement looks crisp & intentional
+            target = min(
+                remaining,
+                key=lambda p: (abs(p[0] - cur_c) + abs(p[1] - cur_r), abs(p[0] - cur_c), p[0]),
+            )
+            tc, tr = target
+            # Walk orthogonally (horizontal first or vertical first to pick up any green cell on the way)
+            # Check which L-bend passes through more remaining green cells!
+            h_first_hits = sum(
+                1 for x in range(min(cur_c, tc), max(cur_c, tc) + 1) if (x, cur_r) in remaining
+            ) + sum(
+                1 for y in range(min(cur_r, tr), max(cur_r, tr) + 1) if (tc, y) in remaining
+            )
+            v_first_hits = sum(
+                1 for y in range(min(cur_r, tr), max(cur_r, tr) + 1) if (cur_c, y) in remaining
+            ) + sum(
+                1 for x in range(min(cur_c, tc), max(cur_c, tc) + 1) if (x, tr) in remaining
+            )
+
+            if v_first_hits > h_first_hits:
+                step_r = 1 if tr > cur_r else -1
+                while cur_r != tr:
+                    cur_r += step_r
+                    grid_steps.append((cur_c, cur_r))
+                    remaining.discard((cur_c, cur_r))
+                step_c = 1 if tc > cur_c else -1
+                while cur_c != tc:
+                    cur_c += step_c
+                    grid_steps.append((cur_c, cur_r))
+                    remaining.discard((cur_c, cur_r))
+            else:
+                step_c = 1 if tc > cur_c else -1
+                while cur_c != tc:
+                    cur_c += step_c
+                    grid_steps.append((cur_c, cur_r))
+                    remaining.discard((cur_c, cur_r))
+                step_r = 1 if tr > cur_r else -1
+                while cur_r != tr:
+                    cur_r += step_r
+                    grid_steps.append((cur_c, cur_r))
+                    remaining.discard((cur_c, cur_r))
+    else:
+        # Fallback showcase sweep if an account has 0 commits
+        for c in range(num_cols):
+            grid_steps.append((c, 3))
+
+    # Convert grid_steps into pixel waypoints, entering off-left tunnel and exiting off-right tunnel
+    entry_y = cell_center(*grid_steps[0])[1]
+    exit_y = cell_center(*grid_steps[-1])[1]
     start_x = offset_x - 24.0
     end_x = offset_x + (num_cols - 1) * pitch + cell_size / 2.0 + 24.0
 
-    y0 = cell_center(0, 0)[1]
-    waypoints.append((start_x, y0, "R"))
-    for r in range(num_rows):
-        y = cell_center(0, r)[1]
-        if r % 2 == 0:
-            x_left = cell_center(0, r)[0]
-            x_right = cell_center(num_cols - 1, r)[0]
-            if r == 0:
-                waypoints.append((x_left, y, "R"))
-            waypoints.append((x_right, y, "R"))
-            if r < num_rows - 1:
-                y_next = cell_center(0, r + 1)[1]
-                waypoints.append((x_right, y_next, "D"))
-            else:
-                waypoints.append((end_x, y, "R"))
+    raw_pts: list[tuple[float, float]] = [(start_x, entry_y)]
+    for gc, gr in grid_steps:
+        raw_pts.append(cell_center(gc, gr))
+    # Walk smoothly to right exit edge on the final row
+    if grid_steps[-1][0] < num_cols - 1:
+        raw_pts.append(cell_center(num_cols - 1, grid_steps[-1][1]))
+    raw_pts.append((end_x, exit_y))
+
+    # Record exact cumulative distance at first visit of every grid cell
+    cell_eat_dist: dict[tuple[int, int], float] = {}
+    cum_d = 0.0
+    for i in range(1, len(raw_pts)):
+        x0, y0 = raw_pts[i - 1]
+        x1, y1 = raw_pts[i]
+        cum_d += ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+        if 1 <= i <= len(grid_steps):
+            cell_coord = grid_steps[i - 1]
+            if cell_coord not in cell_eat_dist:
+                cell_eat_dist[cell_coord] = cum_d
+
+    # Compress collinear intermediate points into corner waypoints so CSS stays ultra-clean & lightweight!
+    waypoints: list[tuple[float, float, str]] = []  # (x, y, dir_entering_this_pt)
+
+    def seg_direction(p0: tuple[float, float], p1: tuple[float, float]) -> str:
+        dx = p1[0] - p0[0]
+        dy = p1[1] - p0[1]
+        if abs(dx) >= abs(dy):
+            return "R" if dx >= 0 else "L"
+        return "D" if dy >= 0 else "U"
+
+    waypoints.append((raw_pts[0][0], raw_pts[0][1], "R"))
+    for i in range(1, len(raw_pts)):
+        d_in = seg_direction(raw_pts[i - 1], raw_pts[i])
+        if i < len(raw_pts) - 1:
+            d_out = seg_direction(raw_pts[i], raw_pts[i + 1])
+            # Keep point if it's the entry cell (for opacity fade-in) or a turn corner
+            if d_out != d_in or i == 1:
+                waypoints.append((raw_pts[i][0], raw_pts[i][1], d_in))
         else:
-            x_left = cell_center(0, r)[0]
-            waypoints.append((x_left, y, "L"))
-            if r < num_rows - 1:
-                y_next = cell_center(0, r + 1)[1]
-                waypoints.append((x_left, y_next, "D"))
+            waypoints.append((raw_pts[i][0], raw_pts[i][1], d_in))
 
     seg_dists = [0.0]
     for i in range(1, len(waypoints)):
         dx = waypoints[i][0] - waypoints[i - 1][0]
         dy = waypoints[i][1] - waypoints[i - 1][1]
         seg_dists.append(seg_dists[-1] + (dx * dx + dy * dy) ** 0.5)
-    total_dist = seg_dists[-1]
+    total_path_dist = seg_dists[-1]
 
-    ACTIVE_PCT = 94.0
-    DURATION_S = 26.0
-
-    def cell_reach_pct(c: int, r: int) -> float:
-        entry_dist = cell_center(0, 0)[0] - start_x
-        row_len = (num_cols - 1) * pitch
-        dist = entry_dist + r * (row_len + pitch)
-        if r % 2 == 0:
-            dist += c * pitch
-        else:
-            dist += (num_cols - 1 - c) * pitch
-        return (dist / total_dist) * ACTIVE_PCT
+    # Add trailing buffer so both ghosts finish exiting cleanly before loop reset
+    GHOST1_TRAIL = 42.0
+    GHOST2_TRAIL = 80.0
+    TAIL_PAD = 92.0
+    TOTAL_TIMELINE_DIST = total_path_dist + TAIL_PAD
+    ACTIVE_PCT = 92.0
+    # Dynamic speed (~115 px/sec = ~7.6 cells/sec): snappy, exciting arcade hunt!
+    DURATION_S = round(max(11.0, min(22.0, TOTAL_TIMELINE_DIST / 115.0)), 1)
 
     def build_actor_keyframes(name: str, trail_px: float) -> tuple[str, str]:
         pos_lines = []
         dir_lines = []
-        trail_pct = (trail_px / total_dist) * ACTIVE_PCT
+        trail_pct = (trail_px / TOTAL_TIMELINE_DIST) * ACTIVE_PCT
 
         first_x, first_y, _ = waypoints[0]
         if trail_pct > 0.01:
             pos_lines.append(
                 f"0%, {max(0.0, trail_pct - 0.1):.3f}% {{ transform: translate({first_x:.1f}px, {first_y:.1f}px); opacity: 0; }}"
             )
-            dir_lines.append(f"0%, {trail_pct:.3f}% {{ transform: rotate(0deg); }}")
+            dir_lines.append(f"0%, {trail_pct:.3f}% {{ transform: scale(1, 1) rotate(0deg); }}")
 
-        for i, (wx, wy, _seg_dir) in enumerate(waypoints):
-            pct = (seg_dists[i] / total_dist) * ACTIVE_PCT + trail_pct
-            if pct > 98.5:
-                continue
+        for i, (wx, wy, _d_in) in enumerate(waypoints):
+            pct = ((seg_dists[i] + trail_px) / TOTAL_TIMELINE_DIST) * ACTIVE_PCT
             opacity = 0 if (i == 0 or i == len(waypoints) - 1) else 1
             if i == 0 and trail_pct <= 0.01:
                 pos_lines.append(
@@ -593,13 +673,15 @@ def generate_btc_pacman_svg(
                     tf = "scale(1, 1) rotate(0deg)"
                 elif next_dir == "L":
                     tf = "scale(-1, 1) rotate(0deg)"
-                else:
+                elif next_dir == "D":
                     tf = "scale(1, 1) rotate(90deg)"
+                else:  # U
+                    tf = "scale(1, 1) rotate(-90deg)"
                 dir_lines.append(f"{pct:.3f}% {{ transform: {tf}; }}")
 
         last_x, last_y, _ = waypoints[-1]
         pos_lines.append(
-            f"99.000%, 100% {{ transform: translate({last_x:.1f}px, {last_y:.1f}px); opacity: 0; }}"
+            f"98.500%, 100% {{ transform: translate({last_x:.1f}px, {last_y:.1f}px); opacity: 0; }}"
         )
         dir_lines.append("100% { transform: scale(1, 1) rotate(0deg); }")
 
@@ -608,9 +690,10 @@ def generate_btc_pacman_svg(
         return pos_kf, dir_kf
 
     btc_pos_kf, btc_dir_kf = build_actor_keyframes("btcman", 0.0)
-    ghost1_pos_kf, _ = build_actor_keyframes("ghost1", 52.0)
-    ghost2_pos_kf, _ = build_actor_keyframes("ghost2", 96.0)
+    ghost1_pos_kf, _ = build_actor_keyframes("ghost1", GHOST1_TRAIL)
+    ghost2_pos_kf, _ = build_actor_keyframes("ghost2", GHOST2_TRAIL)
 
+    # Render real GitHub contribution cells + golden trail crumbs on BTC-MAN's route
     power_times: list[float] = []
     cells_svg: list[str] = []
     cell_kfs: list[str] = []
@@ -623,58 +706,63 @@ def generate_btc_pacman_svg(
             x = offset_x + c * pitch
             y = offset_y + r * pitch
             cx, cy = cell_center(c, r)
-            t_eat = cell_reach_pct(c, r)
-            t_pre = max(0.0, t_eat - 0.35)
-            t_post = min(98.0, t_eat + 0.45)
 
+            # Base GitHub empty tile socket (remains clean dark/light tile after green block is eaten!)
             cells_svg.append(
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" '
                 f'rx="2.6" fill="{eaten_bg}"/>'
             )
 
             if lvl == 0:
-                bucket = int(round(t_eat * 2.5))
-                cells_svg.append(
-                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.45" fill="{pellet_color}" '
-                    f'class="p-b-{bucket}"/>'
-                )
+                # Subtle golden arcade crumb on empty cells that BTC-MAN walks through!
+                if (c, r) in cell_eat_dist:
+                    t_eat = (cell_eat_dist[(c, r)] / TOTAL_TIMELINE_DIST) * ACTIVE_PCT
+                    bucket = int(round(t_eat * 2.0))
+                    cells_svg.append(
+                        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="1.5" fill="{btc_gold}" opacity="0.45" '
+                        f'class="p-b-{bucket}"/>'
+                    )
             else:
                 color = level_colors[min(lvl, 4)]
+                t_eat = (cell_eat_dist.get((c, r), 0.0) / TOTAL_TIMELINE_DIST) * ACTIVE_PCT
+                t_pre = max(0.0, t_eat - 0.6)
+                t_post = min(95.0, t_eat + 0.8)
                 if lvl >= 3:
                     power_times.append(t_eat)
                 cls = f"c-{c}-{r}"
-                stroke_attr = f' stroke="{btc_gold}" stroke-width="0.9"' if lvl == 4 else ""
+                glow_stroke = f' stroke="{btc_gold}" stroke-width="0.7"' if lvl == 4 else ""
                 cells_svg.append(
                     f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" '
-                    f'rx="2.8" fill="{color}"{stroke_attr} class="{cls}"/>'
+                    f'rx="2.6" fill="{color}"{glow_stroke} class="{cls}"/>'
                 )
+                # Stay pure vibrant GitHub green until bite, pop gold briefly on chomp, then vanish!
                 cell_kfs.append(
                     f".{cls} {{ animation: eat-{cls} {DURATION_S}s linear infinite; transform-box: fill-box; transform-origin: center; }}\n"
                     f"@keyframes eat-{cls} {{"
-                    f"0%, {t_pre:.2f}% {{ opacity: 1; transform: scale(1); }}"
-                    f"{t_eat:.2f}% {{ opacity: 1; transform: scale(1.25); fill: {btc_gold}; }}"
-                    f"{t_post:.2f}%, 96.5% {{ opacity: 0; transform: scale(0.1); }}"
-                    f"99.2%, 100% {{ opacity: 1; transform: scale(1); }}"
+                    f"0%, {t_pre:.2f}% {{ opacity: 1; transform: scale(1); fill: {color}; }}"
+                    f"{t_eat:.2f}% {{ opacity: 1; transform: scale(1.32); fill: {btc_gold}; }}"
+                    f"{t_post:.2f}%, 95.5% {{ opacity: 0; transform: scale(0.1); fill: {btc_gold}; }}"
+                    f"99.0%, 100% {{ opacity: 1; transform: scale(1); fill: {color}; }}"
                     f"}}"
                 )
 
     pellet_bucket_kfs = []
-    for bucket in range(0, 250):
-        t_eat = bucket / 2.5
-        if t_eat > 96.0:
+    for bucket in range(0, 200):
+        t_eat = bucket / 2.0
+        if t_eat > 95.0:
             continue
-        t_pre = max(0.0, t_eat - 0.25)
+        t_pre = max(0.0, t_eat - 0.4)
         pellet_bucket_kfs.append(
             f".p-b-{bucket} {{ animation: pb-{bucket} {DURATION_S}s linear infinite; }}\n"
-            f"@keyframes pb-{bucket} {{ 0%, {t_pre:.2f}% {{ opacity: 0.7; }} {t_eat:.2f}%, 96.5% {{ opacity: 0; }} 99.5%, 100% {{ opacity: 0.7; }} }}"
+            f"@keyframes pb-{bucket} {{ 0%, {t_pre:.2f}% {{ opacity: 0.45; }} {t_eat:.2f}%, 95.5% {{ opacity: 0; }} 99.0%, 100% {{ opacity: 0.45; }} }}"
         )
 
     power_times.sort()
     power_windows: list[tuple[float, float]] = []
     for pt in power_times:
         start_w = max(0.5, pt)
-        end_w = min(95.0, pt + 5.0)
-        if power_windows and start_w <= power_windows[-1][1] + 0.5:
+        end_w = min(94.0, pt + 7.5)
+        if power_windows and start_w <= power_windows[-1][1] + 0.6:
             power_windows[-1] = (power_windows[-1][0], max(power_windows[-1][1], end_w))
         else:
             power_windows.append((start_w, end_w))
@@ -682,9 +770,9 @@ def generate_btc_pacman_svg(
     if power_windows:
         scared_steps = ["0% { opacity: 0; }"]
         for sw, ew in power_windows:
-            scared_steps.append(f"{max(0.0, sw - 0.2):.2f}% {{ opacity: 0; }}")
+            scared_steps.append(f"{max(0.0, sw - 0.25):.2f}% {{ opacity: 0; }}")
             scared_steps.append(f"{sw:.2f}%, {ew:.2f}% {{ opacity: 1; }}")
-            scared_steps.append(f"{min(99.5, ew + 0.2):.2f}% {{ opacity: 0; }}")
+            scared_steps.append(f"{min(99.5, ew + 0.25):.2f}% {{ opacity: 0; }}")
         scared_steps.append("100% { opacity: 0; }")
         scared_kf = "@keyframes ghost-scared {\n  " + "\n  ".join(scared_steps) + "\n}"
     else:
@@ -694,6 +782,33 @@ def generate_btc_pacman_svg(
     maze_right = offset_x + grid_w + 5.0
     maze_top = offset_y - 9.0
     maze_bot = offset_y + grid_h + 6.0
+    # Left & right maze wall openings aligned with BTC-MAN's actual entry & exit rows!
+    entry_r = grid_steps[0][1]
+    exit_r = grid_steps[-1][1]
+    left_gap_top = offset_y + entry_r * pitch - 3.0
+    left_gap_bot = offset_y + entry_r * pitch + cell_size + 3.0
+    right_gap_top = offset_y + exit_r * pitch - 3.0
+    right_gap_bot = offset_y + exit_r * pitch + cell_size + 3.0
+
+    left_wall_segments = []
+    if left_gap_top > maze_top + 6:
+        left_wall_segments.append(
+            f'<line x1="{maze_left:.1f}" y1="{maze_top + 6:.1f}" x2="{maze_left:.1f}" y2="{left_gap_top:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>'
+        )
+    if left_gap_bot < maze_bot - 6:
+        left_wall_segments.append(
+            f'<line x1="{maze_left:.1f}" y1="{left_gap_bot:.1f}" x2="{maze_left:.1f}" y2="{maze_bot - 6:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>'
+        )
+
+    right_wall_segments = []
+    if right_gap_top > maze_top + 6:
+        right_wall_segments.append(
+            f'<line x1="{maze_right:.1f}" y1="{maze_top + 6:.1f}" x2="{maze_right:.1f}" y2="{right_gap_top:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>'
+        )
+    if right_gap_bot < maze_bot - 6:
+        right_wall_segments.append(
+            f'<line x1="{maze_right:.1f}" y1="{right_gap_bot:.1f}" x2="{maze_right:.1f}" y2="{maze_bot - 6:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>'
+        )
 
     # Month labels with minimum 3-column spacing so adjacent boundary months never overlap!
     month_labels = []
@@ -790,8 +905,8 @@ def generate_btc_pacman_svg(
   <g filter="url(#neon-maze)" opacity="0.88">
     <line x1="{maze_left + 8:.1f}" y1="{maze_top:.1f}" x2="{maze_right - 8:.1f}" y2="{maze_top:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>
     <line x1="{maze_left + 8:.1f}" y1="{maze_bot:.1f}" x2="{maze_right - 8:.1f}" y2="{maze_bot:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>
-    <line x1="{maze_left:.1f}" y1="{offset_y + 16:.1f}" x2="{maze_left:.1f}" y2="{maze_bot - 6:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>
-    <line x1="{maze_right:.1f}" y1="{maze_top + 6:.1f}" x2="{maze_right:.1f}" y2="{offset_y + 6 * pitch - 3:.1f}" stroke="{maze_wall}" stroke-width="2.2" stroke-linecap="round"/>
+    {"".join(left_wall_segments)}
+    {"".join(right_wall_segments)}
   </g>
 
   <!-- Contribution Grid + Actors -->
@@ -846,7 +961,7 @@ def generate_btc_pacman_svg(
 
   <!-- Bottom Legend Footer -->
   <g transform="translate(46, 206)">
-    <text x="0" y="0" class="mono" font-size="10" fill="{text_sub}">₿ BTC-MAN eats real commits • Gold blocks trigger Bear-Ghost panic mode</text>
+    <text x="0" y="0" class="mono" font-size="10" fill="{text_sub}">₿ BTC-MAN hunts &amp; eats green GitHub commits • Bright blocks panic Bear-Ghosts</text>
     <g transform="translate(650, -9)">
       <text x="0" y="9" class="mono" font-size="10" fill="{text_sub}">Less</text>
       <rect x="32" y="0" width="10" height="10" rx="2" fill="{level_colors[0]}"/>
@@ -854,7 +969,7 @@ def generate_btc_pacman_svg(
       <rect x="60" y="0" width="10" height="10" rx="2" fill="{level_colors[2]}"/>
       <rect x="74" y="0" width="10" height="10" rx="2" fill="{level_colors[3]}"/>
       <rect x="88" y="0" width="10" height="10" rx="2" fill="{level_colors[4]}"/>
-      <text x="104" y="9" class="mono" font-size="10" fill="{text_sub}">₿ Max</text>
+      <text x="104" y="9" class="mono" font-size="10" fill="{text_sub}">More</text>
     </g>
   </g>
 </svg>
