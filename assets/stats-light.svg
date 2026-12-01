@@ -53,7 +53,7 @@
     <g transform="translate(0, 104)">
       <polygon points="6.5,1 8.2,4.5 12,5 9.2,7.6 9.9,11.4 6.5,9.5 3.1,11.4 3.8,7.6 1,5 4.8,4.5" fill="#F7931A"/>
       <text x="20" y="10" class="mono" font-size="11.5" fill="#475569">Power Blocks / Stars</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="end">10 / 0</text>
+      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="end">10 / 4</text>
     </g>
   </g>
 
@@ -61,7 +61,7 @@
   <g transform="translate(366, 108)">
     <circle cx="0" cy="0" r="40" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
     <circle cx="0" cy="0" r="40" fill="none" stroke="#F7931A" stroke-width="4" stroke-dasharray="195 260" stroke-linecap="round" transform="rotate(-90)" class="ring-pulse"/>
-    <text x="0" y="5" class="mono" font-size="25" font-weight="900" fill="#b45309" text-anchor="middle">A+</text>
+    <text x="0" y="5" class="mono" font-size="25" font-weight="900" fill="#b45309" text-anchor="middle">S</text>
     <text x="0" y="22" class="mono" font-size="8.5" font-weight="700" fill="#475569" text-anchor="middle" letter-spacing="1">TIER</text>
   </g>
 
