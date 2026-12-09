@@ -22,14 +22,14 @@
     <!-- Row 1: Total Contributions (Bolt icon) -->
     <path d="M 7 1 L 2 8 L 6 8 L 5 13 L 11 6 L 7 6 Z" fill="#F7931A"/>
     <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Total Contributions (1Y)</text>
-    <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">170</text>
+    <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">173</text>
 
     <!-- Row 2: Public Repos (Cube icon) -->
     <g transform="translate(0, 26)">
       <rect x="2" y="2" width="9" height="9" rx="1.8" fill="none" stroke="#00F5D4" stroke-width="1.6"/>
       <line x1="2" y1="6.5" x2="11" y2="6.5" stroke="#00F5D4" stroke-width="1.3"/>
       <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Public Repositories</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#00F5D4" text-anchor="end">22</text>
+      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#00F5D4" text-anchor="end">23</text>
     </g>
 
     <!-- Row 3: Longest Streak (Flame icon) -->
@@ -46,14 +46,14 @@
       <rect x="2" y="7.5" width="4" height="4" rx="1" fill="#22c55e" opacity="0.5"/>
       <rect x="7.5" y="7.5" width="4" height="4" rx="1" fill="#22c55e"/>
       <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Active Days (1Y)</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#22c55e" text-anchor="end">23 days</text>
+      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#22c55e" text-anchor="end">24 days</text>
     </g>
 
     <!-- Row 5: Power Blocks (Bitcoin Star icon) -->
     <g transform="translate(0, 104)">
       <polygon points="6.5,1 8.2,4.5 12,5 9.2,7.6 9.9,11.4 6.5,9.5 3.1,11.4 3.8,7.6 1,5 4.8,4.5" fill="#F7931A"/>
       <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Power Blocks / Stars</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">10 / 4</text>
+      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">10 / 5</text>
     </g>
   </g>
 
@@ -77,12 +77,12 @@
   <g transform="translate(489, 54)">
     <rect x="0" y="0" width="376" height="10" rx="5" fill="#1e293b"/>
     <g clip-path="url(#lang-bar-clip)">
-      <rect x="0.0" y="0" width="280.1" height="10" fill="#3178c6"/><rect x="280.1" y="0" width="31.2" height="10" fill="#3572A5"/><rect x="311.3" y="0" width="30.1" height="10" fill="#f97316"/><rect x="341.4" y="0" width="15.4" height="10" fill="#e07a1f"/><rect x="356.8" y="0" width="11.7" height="10" fill="#38bdf8"/><rect x="368.5" y="0" width="6.4" height="10" fill="#facc15"/>
+      <rect x="0.0" y="0" width="267.3" height="10" fill="#f43f5e"/><rect x="267.3" y="0" width="96.6" height="10" fill="#3572A5"/><rect x="364.0" y="0" width="5.6" height="10" fill="#3178c6"/><rect x="369.6" y="0" width="4.0" height="10" fill="#8b949e"/><rect x="373.6" y="0" width="2.4" height="10" fill="#8b949e"/><rect x="376.0" y="0" width="0.0" height="10" fill="#f97316"/>
     </g>
   </g>
 
   <!-- Language grid -->
   <g transform="translate(489, 82)">
-    <g transform="translate(0, 0)"><circle cx="5" cy="5" r="4.5" fill="#3178c6"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">TypeScript</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">74.5%</text></g><g transform="translate(194, 0)"><circle cx="5" cy="5" r="4.5" fill="#3572A5"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Python</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">8.3%</text></g><g transform="translate(0, 28)"><circle cx="5" cy="5" r="4.5" fill="#f97316"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">HTML</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">8.0%</text></g><g transform="translate(194, 28)"><circle cx="5" cy="5" r="4.5" fill="#e07a1f"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Java</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">4.1%</text></g><g transform="translate(0, 56)"><circle cx="5" cy="5" r="4.5" fill="#38bdf8"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">CSS</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">3.1%</text></g><g transform="translate(194, 56)"><circle cx="5" cy="5" r="4.5" fill="#facc15"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">JavaScript</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">1.7%</text></g>
+    <g transform="translate(0, 0)"><circle cx="5" cy="5" r="4.5" fill="#f43f5e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">C++</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">71.1%</text></g><g transform="translate(194, 0)"><circle cx="5" cy="5" r="4.5" fill="#3572A5"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Python</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">25.7%</text></g><g transform="translate(0, 28)"><circle cx="5" cy="5" r="4.5" fill="#3178c6"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">TypeScript</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">1.5%</text></g><g transform="translate(194, 28)"><circle cx="5" cy="5" r="4.5" fill="#8b949e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">CMake</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.6%</text></g><g transform="translate(0, 56)"><circle cx="5" cy="5" r="4.5" fill="#8b949e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Jupyter Notebook</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.3%</text></g><g transform="translate(194, 56)"><circle cx="5" cy="5" r="4.5" fill="#f97316"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">HTML</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.3%</text></g>
   </g>
 </svg>
