@@ -1,17 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 186" width="100%" role="img" aria-label="GitHub Arcade Stats for RifkyTirta16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 192" width="100%" role="img" aria-label="GitHub Arcade Stats for RifkyTirta16">
   <defs>
     <clipPath id="lang-bar-clip">
-      <rect x="0" y="0" width="376" height="10" rx="5"/>
+      <rect x="0" y="0" width="376" height="11" rx="5.5"/>
     </clipPath>
+    <linearGradient id="bar-glint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <style>
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Courier New', monospace; }
-    .ring-pulse { animation: pulse-ring 2.6s ease-in-out infinite alternate; }
-    @keyframes pulse-ring { 0% { opacity: 0.7; } 100% { opacity: 1; } }
+    .ring-pulse { animation: pulse-ring 2.4s ease-in-out infinite alternate; }
+    .orbit-spin { animation: orbit-spin 5.5s linear infinite; }
+    .bar-sweep { animation: bar-sweep 3.6s ease-in-out infinite; }
+    @keyframes pulse-ring { 0% { opacity: 0.72; } 100% { opacity: 1; } }
+    @keyframes orbit-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes bar-sweep { 0% { transform: translateX(-80px); } 55%, 100% { transform: translateX(460px); } }
   </style>
 
   <!-- Left Card: Player Stats -->
-  <rect x="4" y="4" width="438" height="178" rx="12" fill="#111827" stroke="#243047" stroke-width="2"/>
+  <rect x="4" y="4" width="438" height="184" rx="12" fill="#111827" stroke="#243047" stroke-width="2"/>
   <rect x="4" y="4" width="438" height="32" rx="12" fill="#0b0f19"/>
   <rect x="4" y="24" width="438" height="12" fill="#0b0f19"/>
   <line x1="4" y1="36" x2="442" y2="36" stroke="#243047" stroke-width="1"/>
@@ -19,70 +28,83 @@
   <text x="34" y="24" class="mono" font-size="11.5" font-weight="800" fill="#F7931A" letter-spacing="1">PLAYER STATS // @RifkyTirta16</text>
 
   <g transform="translate(22, 54)">
-    <!-- Row 1: Total Contributions (Bolt icon) -->
+    <!-- Row 1: Total Contributions -->
     <path d="M 7 1 L 2 8 L 6 8 L 5 13 L 11 6 L 7 6 Z" fill="#F7931A"/>
     <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Total Contributions (1Y)</text>
-    <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">452</text>
+    <text x="278" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">452</text>
 
-    <!-- Row 2: Public Repos (Cube icon) -->
+    <!-- Row 2: Merged Pull Requests -->
     <g transform="translate(0, 26)">
+      <circle cx="4" cy="3.5" r="2" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+      <circle cx="4" cy="10.5" r="2" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+      <circle cx="10" cy="10.5" r="2" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+      <line x1="4" y1="5.5" x2="4" y2="8.5" stroke="#a855f7" stroke-width="1.5"/>
+      <path d="M 6 3.5 C 9 3.5, 10 5, 10 8.5" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Merged Pull Requests</text>
+      <text x="278" y="10" class="mono" font-size="12.5" font-weight="800" fill="#a855f7" text-anchor="end">41</text>
+    </g>
+
+    <!-- Row 3: Public Repos / Stars -->
+    <g transform="translate(0, 52)">
       <rect x="2" y="2" width="9" height="9" rx="1.8" fill="none" stroke="#00F5D4" stroke-width="1.6"/>
       <line x1="2" y1="6.5" x2="11" y2="6.5" stroke="#00F5D4" stroke-width="1.3"/>
-      <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Public Repositories</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#00F5D4" text-anchor="end">23</text>
+      <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Public Repos / Stars</text>
+      <text x="278" y="10" class="mono" font-size="12.5" font-weight="800" fill="#00F5D4" text-anchor="end">23 / 5★</text>
     </g>
 
-    <!-- Row 3: Longest Streak (Flame icon) -->
-    <g transform="translate(0, 52)">
+    <!-- Row 4: Longest Streak -->
+    <g transform="translate(0, 78)">
       <path d="M 6.5 1 C 8.5 3.5 10.5 5.5 10.5 8 A 4 4 0 0 1 2.5 8 C 2.5 6 4 4.5 4.5 3.5 C 4.5 5 5.5 5.5 6 5 C 6 3.5 6.5 2 6.5 1 Z" fill="#FFD166"/>
       <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Longest Streak</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#FFD166" text-anchor="end">11 days</text>
+      <text x="278" y="10" class="mono" font-size="12.5" font-weight="800" fill="#FFD166" text-anchor="end">11 days</text>
     </g>
 
-    <!-- Row 4: Active Days (Grid icon) -->
-    <g transform="translate(0, 78)">
+    <!-- Row 5: Active Days / Power Blocks -->
+    <g transform="translate(0, 104)">
       <rect x="2" y="2" width="4" height="4" rx="1" fill="#22c55e"/>
       <rect x="7.5" y="2" width="4" height="4" rx="1" fill="#22c55e" opacity="0.5"/>
       <rect x="2" y="7.5" width="4" height="4" rx="1" fill="#22c55e" opacity="0.5"/>
       <rect x="7.5" y="7.5" width="4" height="4" rx="1" fill="#22c55e"/>
-      <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Active Days (1Y)</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#22c55e" text-anchor="end">34 days</text>
-    </g>
-
-    <!-- Row 5: Power Blocks (Bitcoin Star icon) -->
-    <g transform="translate(0, 104)">
-      <polygon points="6.5,1 8.2,4.5 12,5 9.2,7.6 9.9,11.4 6.5,9.5 3.1,11.4 3.8,7.6 1,5 4.8,4.5" fill="#F7931A"/>
-      <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Power Blocks / Stars</text>
-      <text x="280" y="10" class="mono" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="end">5 / 5</text>
+      <text x="20" y="10" class="mono" font-size="11.5" fill="#94a3b8">Active Days / Power</text>
+      <text x="278" y="10" class="mono" font-size="12.5" font-weight="800" fill="#22c55e" text-anchor="end">34d / 5⚡</text>
     </g>
   </g>
 
-  <!-- Arcade Rank Medal -->
-  <g transform="translate(366, 108)">
-    <circle cx="0" cy="0" r="40" fill="#0b0f19" stroke="#243047" stroke-width="4"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#F7931A" stroke-width="4" stroke-dasharray="195 260" stroke-linecap="round" transform="rotate(-90)" class="ring-pulse"/>
+  <!-- Animated Orbital Arcade Rank Medal -->
+  <g transform="translate(368, 110)">
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#00F5D4" stroke-width="1" stroke-dasharray="3 6" opacity="0.45"/>
+    <g class="orbit-spin">
+      <circle cx="0" cy="-46" r="3.4" fill="#00F5D4"/>
+      <circle cx="0" cy="46" r="2.6" fill="#F7931A"/>
+    </g>
+    <circle cx="0" cy="0" r="39" fill="#0b0f19" stroke="#243047" stroke-width="4"/>
+    <circle cx="0" cy="0" r="39" fill="none" stroke="#F7931A" stroke-width="4" pathLength="100" stroke-dasharray="80 20" stroke-linecap="round" transform="rotate(-90)" class="ring-pulse"/>
     <text x="0" y="5" class="mono" font-size="25" font-weight="900" fill="#FFD166" text-anchor="middle">S+</text>
-    <text x="0" y="22" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8" text-anchor="middle" letter-spacing="1">TIER</text>
+    <text x="0" y="21" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8" text-anchor="middle" letter-spacing="1">TIER</text>
   </g>
 
   <!-- Right Card: Top Languages -->
-  <rect x="458" y="4" width="438" height="178" rx="12" fill="#111827" stroke="#243047" stroke-width="2"/>
+  <rect x="458" y="4" width="438" height="184" rx="12" fill="#111827" stroke="#243047" stroke-width="2"/>
   <rect x="458" y="4" width="438" height="32" rx="12" fill="#0b0f19"/>
   <rect x="458" y="24" width="438" height="12" fill="#0b0f19"/>
   <line x1="458" y1="36" x2="896" y2="36" stroke="#243047" stroke-width="1"/>
   <circle cx="476" cy="20" r="4" fill="#00F5D4"/>
   <text x="488" y="24" class="mono" font-size="11.5" font-weight="800" fill="#00F5D4" letter-spacing="1">TOP LANGUAGES // CODE ARSENAL</text>
 
-  <!-- Multi-color stacked bar -->
+  <!-- Multi-color stacked bar + Shimmer Glint -->
   <g transform="translate(489, 54)">
-    <rect x="0" y="0" width="376" height="10" rx="5" fill="#1e293b"/>
+    <rect x="0" y="0" width="376" height="11" rx="5.5" fill="#1e293b"/>
     <g clip-path="url(#lang-bar-clip)">
-      <rect x="0.0" y="0" width="260.6" height="10" fill="#f43f5e"/><rect x="260.6" y="0" width="97.4" height="10" fill="#3572A5"/><rect x="358.0" y="0" width="11.7" height="10" fill="#3178c6"/><rect x="369.6" y="0" width="4.0" height="10" fill="#8b949e"/><rect x="373.6" y="0" width="2.4" height="10" fill="#8b949e"/><rect x="376.0" y="0" width="0.0" height="10" fill="#f97316"/>
+      <rect x="0.0" y="0" width="260.9" height="11" fill="#f43f5e"/><rect x="260.9" y="0" width="97.4" height="11" fill="#3572A5"/><rect x="358.3" y="0" width="11.7" height="11" fill="#3178c6"/><rect x="370.0" y="0" width="5.0" height="11" fill="#06b6d4"/><rect x="375.0" y="0" width="1.0" height="11" fill="#f59e0b"/><rect x="376.0" y="0" width="0.0" height="11" fill="#f97316"/>
+      <rect x="0" y="0" width="76" height="11" fill="url(#bar-glint)" class="bar-sweep"/>
     </g>
   </g>
 
   <!-- Language grid -->
   <g transform="translate(489, 82)">
-    <g transform="translate(0, 0)"><circle cx="5" cy="5" r="4.5" fill="#f43f5e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">C++</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">69.3%</text></g><g transform="translate(194, 0)"><circle cx="5" cy="5" r="4.5" fill="#3572A5"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Python</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">25.9%</text></g><g transform="translate(0, 28)"><circle cx="5" cy="5" r="4.5" fill="#3178c6"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">TypeScript</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">3.1%</text></g><g transform="translate(194, 28)"><circle cx="5" cy="5" r="4.5" fill="#8b949e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">CMake</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.5%</text></g><g transform="translate(0, 56)"><circle cx="5" cy="5" r="4.5" fill="#8b949e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Jupyter Notebook</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.3%</text></g><g transform="translate(194, 56)"><circle cx="5" cy="5" r="4.5" fill="#f97316"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">HTML</text><text x="176" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.3%</text></g>
+    <g transform="translate(0, 0)"><circle cx="5" cy="5" r="4.5" fill="#f43f5e"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">C++</text><text x="178" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">69.4%</text></g><g transform="translate(194, 0)"><circle cx="5" cy="5" r="4.5" fill="#3572A5"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Python</text><text x="178" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">25.9%</text></g><g transform="translate(0, 27)"><circle cx="5" cy="5" r="4.5" fill="#3178c6"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">TypeScript</text><text x="178" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">3.1%</text></g><g transform="translate(194, 27)"><circle cx="5" cy="5" r="4.5" fill="#06b6d4"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">CMake</text><text x="178" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.5%</text></g><g transform="translate(0, 54)"><circle cx="5" cy="5" r="4.5" fill="#f59e0b"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">Jupyter</text><text x="178" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.3%</text></g><g transform="translate(194, 54)"><circle cx="5" cy="5" r="4.5" fill="#f97316"/><text x="16" y="9" class="mono" font-size="11.5" font-weight="700" fill="#f8fafc">HTML</text><text x="178" y="9" class="mono" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end">0.3%</text></g>
   </g>
+
+  <!-- Subtle bottom telemetry footer -->
+  <text x="489" y="174" class="mono" font-size="9" font-weight="600" fill="#94a3b8">LIVE SYNC • 23 PUBLIC REPOS ANALYZED VIA GITHUB GRAPHQL</text>
 </svg>

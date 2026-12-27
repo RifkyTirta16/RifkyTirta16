@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 238" width="100%" role="img" aria-label="Featured Quests Live Repo Radar for RifkyTirta16">
+  <defs>
+    <linearGradient id="quest-scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="quest-frame-clip">
+      <rect x="4" y="40" width="892" height="194" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Courier New', monospace; }
+    .q-ping { animation: q-ping 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .q-scan { animation: q-scan 6.5s linear infinite; }
+    @keyframes q-ping { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+    @keyframes q-scan { 0% { transform: translateY(-20px); } 100% { transform: translateY(230px); } }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="4" y="4" width="892" height="230" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="4" y="4" width="892" height="36" rx="14" fill="#f8fafc"/>
+  <rect x="4" y="26" width="892" height="14" fill="#f8fafc"/>
+  <line x1="4" y1="40" x2="896" y2="40" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle cx="24" cy="22" r="4" fill="#0284c7"/>
+  <text x="38" y="26" class="mono" font-size="11.5" font-weight="900" fill="#0284c7" letter-spacing="1.1">FEATURED QUESTS // LIVE REPO RADAR</text>
+  <text x="876" y="25.5" class="mono" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">4 FLAGSHIP REPOS • AUTO-SYNCED</text>
+
+  <!-- Subtle Cyber Scanline across cards -->
+  <g clip-path="url(#quest-frame-clip)">
+    <rect x="4" y="40" width="892" height="24" fill="url(#quest-scan)" opacity="0.04" class="q-scan"/>
+  </g>
+
+  <!-- 2x2 Flagship Repo Cards -->
+  <g transform="translate(22, 50)">
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="10" width="4" height="62" rx="2" fill="#e11d48"/>
+
+    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <g transform="translate(18, 22)">
+      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:0.00s"/>
+      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
+      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Asteria — AI &amp; Whale Terminal</text>
+    </g>
+
+    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#e11d48" opacity="0.16" stroke="#e11d48" stroke-width="0.9"/>
+    <text x="336.0" y="23" class="mono" font-size="9" font-weight="800" fill="#e11d48" text-anchor="middle">C++</text>
+    <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
+
+    <!-- Description -->
+    <text x="18" y="45" class="mono" font-size="9.5" font-weight="500" fill="#475569">Crypto Futures &amp; On-Chain Whale Radar (FinceptTerminal)</text>
+
+    <!-- Footer Stack + Live Push Date -->
+    <text x="18" y="67" class="mono" font-size="9" font-weight="700" fill="#e11d48">C++20 • Qt6 • Python • Hyperliquid</text>
+    <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-12-17</text>
+  </g>  <g transform="translate(458, 50)">
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="10" width="4" height="62" rx="2" fill="#2563eb"/>
+
+    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <g transform="translate(18, 22)">
+      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:0.55s"/>
+      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
+      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">ZakatChain</text>
+    </g>
+
+    <rect x="283.0" y="11" width="81.0" height="18" rx="4" fill="#2563eb" opacity="0.16" stroke="#2563eb" stroke-width="0.9"/>
+    <text x="323.5" y="23" class="mono" font-size="9" font-weight="800" fill="#2563eb" text-anchor="middle">TypeScript</text>
+    <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
+
+    <!-- Description -->
+    <text x="18" y="45" class="mono" font-size="9.5" font-weight="500" fill="#475569">Decentralized Zakat &amp; On-Chain Proof Verification</text>
+
+    <!-- Footer Stack + Live Push Date -->
+    <text x="18" y="67" class="mono" font-size="9" font-weight="700" fill="#2563eb">TypeScript • Solidity • React 19 • Hardhat</text>
+    <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-12-23</text>
+  </g>  <g transform="translate(22, 144)">
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="10" width="4" height="62" rx="2" fill="#7e22ce"/>
+
+    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <g transform="translate(18, 22)">
+      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:1.10s"/>
+      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
+      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Smart Onboarding Buddy</text>
+    </g>
+
+    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#7e22ce" opacity="0.16" stroke="#7e22ce" stroke-width="0.9"/>
+    <text x="336.0" y="23" class="mono" font-size="9" font-weight="800" fill="#7e22ce" text-anchor="middle">Python</text>
+    <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
+
+    <!-- Description -->
+    <text x="18" y="45" class="mono" font-size="9.5" font-weight="500" fill="#475569">IBM Bob AI Agent Capstone • 2-Flow Hybrid RAG</text>
+
+    <!-- Footer Stack + Live Push Date -->
+    <text x="18" y="67" class="mono" font-size="9" font-weight="700" fill="#7e22ce">Python • FastAPI • Gemini • Astra DB</text>
+    <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-11-30</text>
+  </g>  <g transform="translate(458, 144)">
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="0" y="10" width="4" height="62" rx="2" fill="#F7931A"/>
+
+    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <g transform="translate(18, 22)">
+      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:1.65s"/>
+      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
+      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Jarvisbot</text>
+    </g>
+
+    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#F7931A" opacity="0.16" stroke="#F7931A" stroke-width="0.9"/>
+    <text x="336.0" y="23" class="mono" font-size="9" font-weight="800" fill="#F7931A" text-anchor="middle">Python</text>
+    <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
+
+    <!-- Description -->
+    <text x="18" y="45" class="mono" font-size="9.5" font-weight="500" fill="#475569">Personal Python Automation &amp; Interactive Bot</text>
+
+    <!-- Footer Stack + Live Push Date -->
+    <text x="18" y="67" class="mono" font-size="9" font-weight="700" fill="#F7931A">Python • Automation • CLI Assistant</text>
+    <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-07-09</text>
+  </g>
+</svg>
