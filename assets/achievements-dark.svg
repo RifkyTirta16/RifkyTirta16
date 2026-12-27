@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 274" width="100%" role="img" aria-label="GitHub Arcade Achievements Vault for RifkyTirta16">
+  <defs>
+    <linearGradient id="holo-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ach-g-0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00F5D4"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient><linearGradient id="ach-g-1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F7931A"/><stop offset="100%" stop-color="#FFD166"/></linearGradient><linearGradient id="ach-g-2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3b5c"/><stop offset="100%" stop-color="#F7931A"/></linearGradient><linearGradient id="ach-g-3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#00F5D4"/></linearGradient><linearGradient id="ach-g-4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFD166"/><stop offset="100%" stop-color="#F7931A"/></linearGradient><linearGradient id="ach-g-5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#00F5D4"/></linearGradient>
+    <clipPath id="ach-clip-0"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-clip-1"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-clip-2"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-clip-3"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-clip-4"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-clip-5"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Courier New', monospace; }
+    .sheen { animation: holo-sweep 4.8s ease-in-out infinite; }
+    .crest-spin { animation: spin-slow 16s linear infinite; }
+    .crest-bob { animation: bob-sm 2.4s ease-in-out infinite alternate; }
+    .pulse-dot { animation: dot-blink 1.4s ease-in-out infinite alternate; }
+    @keyframes holo-sweep {
+      0%, 15% { transform: translateX(0px) skewX(-22deg); }
+      48%, 100% { transform: translateX(410px) skewX(-22deg); }
+    }
+    @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes bob-sm { 0% { transform: translateY(-1.6px); } 100% { transform: translateY(1.6px); } }
+    @keyframes dot-blink { 0% { opacity: 0.45; } 100% { opacity: 1; } }
+  </style>
+
+  <!-- Outer Arcade Vault Container -->
+  <rect x="4" y="4" width="892" height="266" rx="14" fill="#111827" stroke="#243047" stroke-width="2"/>
+  <rect x="4" y="4" width="892" height="36" rx="14" fill="#0b0f19"/>
+  <rect x="4" y="26" width="892" height="14" fill="#0b0f19"/>
+  <line x1="4" y1="40" x2="896" y2="40" stroke="#243047" stroke-width="1"/>
+
+  <!-- Header Bar -->
+  <circle cx="24" cy="22" r="4.5" fill="#FFD166" class="pulse-dot"/>
+  <text x="38" y="26" class="mono" font-size="11.5" font-weight="900" fill="#FFD166" letter-spacing="1.1">ACHIEVEMENT VAULT // GITHUB &amp; ARCADE TROPHIES</text>
+
+  <rect x="706" y="12" width="172" height="20" rx="5" fill="#00F5D4" opacity="0.13" stroke="#00F5D4" stroke-width="1"/>
+  <text x="792" y="25.5" class="mono" font-size="9.5" font-weight="800" fill="#00F5D4" text-anchor="middle">4/6 UNLOCKED • TIER S+</text>
+
+  <!-- 6 Holographic Achievement Cards -->
+  <g transform="translate(22, 52)" opacity="1">
+    <rect x="0" y="0" width="276" height="96" rx="10" fill="#0f172a" stroke="#243047" stroke-width="1.5"/>
+    <g clip-path="url(#ach-clip-0)">
+      <rect x="0" y="0" width="276" height="3" fill="url(#ach-g-0)"/>
+      <rect x="-80" y="-10" width="46" height="120" fill="url(#holo-sheen)" opacity="0.14" class="sheen" style="animation-delay:0s"/>
+    </g>
+
+    <!-- Animated Emblem Crest -->
+    <g transform="translate(36, 50)">
+      <circle cx="0" cy="0" r="24" fill="#00F5D4" opacity="0.11"/>
+      <g class="crest-spin" style="animation-delay:0s">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#00F5D4" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.72"/>
+      </g>
+      <g class="crest-bob" style="animation-delay:0s">
+        
+      <path d="M -11 8 C -8 -2, -2 -10, 8 -11 C 5 -4, 7 2, 11 8 Z" fill="#00F5D4" opacity="0.92"/>
+      <path d="M -13 10 Q -6 6 0 10 T 13 10" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="2" cy="-1" r="1.8" fill="#0b0f19"/>
+    
+      </g>
+    </g>
+
+    <!-- Title & Tier Pill -->
+    <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#f8fafc">PULL SHARK</text>
+    <rect x="196" y="15" width="68" height="17" rx="4" fill="#00F5D4" opacity="0.16" stroke="#00F5D4" stroke-width="0.9"/>
+    <text x="230.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#00F5D4" text-anchor="middle">x2 BRONZE</text>
+
+    <!-- Live Metric Subtitle -->
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#94a3b8">41 Merged PRs • Next: 128</text>
+
+    <!-- Animated XP Progress Bar -->
+    <g transform="translate(70, 68)">
+      <rect x="0" y="0" width="186" height="7" rx="3.5" fill="#1e293b"/>
+      <rect x="0" y="0" width="59.6" height="7" rx="3.5" fill="url(#ach-g-0)"/>
+      <text x="186" y="19" class="mono" font-size="8.5" font-weight="700" fill="#00F5D4" text-anchor="end">32%</text>
+      <text x="0" y="19" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8">STATUS // ACTIVE</text>
+    </g>
+  </g>  <g transform="translate(312, 52)" opacity="0.86">
+    <rect x="0" y="0" width="276" height="96" rx="10" fill="#0f172a" stroke="#243047" stroke-width="1.5"/>
+    <g clip-path="url(#ach-clip-1)">
+      <rect x="0" y="0" width="276" height="3" fill="url(#ach-g-1)"/>
+      <rect x="-80" y="-10" width="46" height="120" fill="url(#holo-sheen)" opacity="0.14" class="sheen" style="animation-delay:0.75s"/>
+    </g>
+
+    <!-- Animated Emblem Crest -->
+    <g transform="translate(36, 50)">
+      <circle cx="0" cy="0" r="24" fill="#F7931A" opacity="0.11"/>
+      <g class="crest-spin" style="animation-delay:0.75s">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#F7931A" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.72"/>
+      </g>
+      <g class="crest-bob" style="animation-delay:0.75s">
+        
+      <circle cx="0" cy="0" r="13" fill="none" stroke="#F7931A" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <path d="M 2 -11 L -7 1 L 0 1 L -2 11 L 8 -2 L 1 -2 Z" fill="#FFD166"/>
+    
+      </g>
+    </g>
+
+    <!-- Title & Tier Pill -->
+    <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#f8fafc">QUICKDRAW</text>
+    <rect x="208" y="15" width="56" height="17" rx="4" fill="#F7931A" opacity="0.16" stroke="#F7931A" stroke-width="0.9"/>
+    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#F7931A" text-anchor="middle">READY</text>
+
+    <!-- Live Metric Subtitle -->
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#94a3b8">Close Issue/PR within 5m</text>
+
+    <!-- Animated XP Progress Bar -->
+    <g transform="translate(70, 68)">
+      <rect x="0" y="0" width="186" height="7" rx="3.5" fill="#1e293b"/>
+      <rect x="0" y="0" width="46.5" height="7" rx="3.5" fill="url(#ach-g-1)"/>
+      <text x="186" y="19" class="mono" font-size="8.5" font-weight="700" fill="#F7931A" text-anchor="end">25%</text>
+      <text x="0" y="19" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8">STATUS // IN PROGRESS</text>
+    </g>
+  </g>  <g transform="translate(602, 52)" opacity="1">
+    <rect x="0" y="0" width="276" height="96" rx="10" fill="#0f172a" stroke="#243047" stroke-width="1.5"/>
+    <g clip-path="url(#ach-clip-2)">
+      <rect x="0" y="0" width="276" height="3" fill="url(#ach-g-2)"/>
+      <rect x="-80" y="-10" width="46" height="120" fill="url(#holo-sheen)" opacity="0.14" class="sheen" style="animation-delay:1.5s"/>
+    </g>
+
+    <!-- Animated Emblem Crest -->
+    <g transform="translate(36, 50)">
+      <circle cx="0" cy="0" r="24" fill="#ff3b5c" opacity="0.11"/>
+      <g class="crest-spin" style="animation-delay:1.5s">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#ff3b5c" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.72"/>
+      </g>
+      <g class="crest-bob" style="animation-delay:1.5s">
+        
+      <path d="M 0 -13 C 6 -7, 10 -1, 9 5 A 9 9 0 0 1 -9 5 C -10 -1, -5 -6, -3 -9 C -3 -4, 0 -3, 1 -5 C 1 -8, 0 -11, 0 -13 Z" fill="#ff3b5c"/>
+      <path d="M 0 -5 C 3 -1, 5 2, 4 6 A 4.2 4.2 0 0 1 -4 6 C -5 2, -2 -1, 0 -5 Z" fill="#FFD166"/>
+    
+      </g>
+    </g>
+
+    <!-- Title & Tier Pill -->
+    <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#f8fafc">STREAK BLAZER</text>
+    <rect x="208" y="15" width="56" height="17" rx="4" fill="#ff3b5c" opacity="0.16" stroke="#ff3b5c" stroke-width="0.9"/>
+    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#ff3b5c" text-anchor="middle">EPIC</text>
+
+    <!-- Live Metric Subtitle -->
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#94a3b8">11d Streak • 452/500 1Y</text>
+
+    <!-- Animated XP Progress Bar -->
+    <g transform="translate(70, 68)">
+      <rect x="0" y="0" width="186" height="7" rx="3.5" fill="#1e293b"/>
+      <rect x="0" y="0" width="168.1" height="7" rx="3.5" fill="url(#ach-g-2)"/>
+      <text x="186" y="19" class="mono" font-size="8.5" font-weight="700" fill="#ff3b5c" text-anchor="end">90%</text>
+      <text x="0" y="19" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8">STATUS // ACTIVE</text>
+    </g>
+  </g>  <g transform="translate(22, 160)" opacity="1">
+    <rect x="0" y="0" width="276" height="96" rx="10" fill="#0f172a" stroke="#243047" stroke-width="1.5"/>
+    <g clip-path="url(#ach-clip-3)">
+      <rect x="0" y="0" width="276" height="3" fill="url(#ach-g-3)"/>
+      <rect x="-80" y="-10" width="46" height="120" fill="url(#holo-sheen)" opacity="0.14" class="sheen" style="animation-delay:2.25s"/>
+    </g>
+
+    <!-- Animated Emblem Crest -->
+    <g transform="translate(36, 50)">
+      <circle cx="0" cy="0" r="24" fill="#a855f7" opacity="0.11"/>
+      <g class="crest-spin" style="animation-delay:2.25s">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.72"/>
+      </g>
+      <g class="crest-bob" style="animation-delay:2.25s">
+        
+      <polygon points="0,-13 11,-6.5 11,6.5 0,13 -11,6.5 -11,-6.5" fill="none" stroke="#a855f7" stroke-width="2"/>
+      <path d="M -5 -2 L -8 1 L -5 4 M 5 -2 L 8 1 L 5 4 M 1.5 -5 L -1.5 7" fill="none" stroke="#00F5D4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    
+      </g>
+    </g>
+
+    <!-- Title & Tier Pill -->
+    <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#f8fafc">POLYGLOT FORGE</text>
+    <rect x="208" y="15" width="56" height="17" rx="4" fill="#a855f7" opacity="0.16" stroke="#a855f7" stroke-width="0.9"/>
+    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#a855f7" text-anchor="middle">ARSENAL</text>
+
+    <!-- Live Metric Subtitle -->
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#94a3b8">23 Repos • C++/Py/TS/Sol</text>
+
+    <!-- Animated XP Progress Bar -->
+    <g transform="translate(70, 68)">
+      <rect x="0" y="0" width="186" height="7" rx="3.5" fill="#1e293b"/>
+      <rect x="0" y="0" width="142.6" height="7" rx="3.5" fill="url(#ach-g-3)"/>
+      <text x="186" y="19" class="mono" font-size="8.5" font-weight="700" fill="#a855f7" text-anchor="end">77%</text>
+      <text x="0" y="19" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8">STATUS // ACTIVE</text>
+    </g>
+  </g>  <g transform="translate(312, 160)" opacity="0.86">
+    <rect x="0" y="0" width="276" height="96" rx="10" fill="#0f172a" stroke="#243047" stroke-width="1.5"/>
+    <g clip-path="url(#ach-clip-4)">
+      <rect x="0" y="0" width="276" height="3" fill="url(#ach-g-4)"/>
+      <rect x="-80" y="-10" width="46" height="120" fill="url(#holo-sheen)" opacity="0.14" class="sheen" style="animation-delay:3.0s"/>
+    </g>
+
+    <!-- Animated Emblem Crest -->
+    <g transform="translate(36, 50)">
+      <circle cx="0" cy="0" r="24" fill="#FFD166" opacity="0.11"/>
+      <g class="crest-spin" style="animation-delay:3.0s">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#FFD166" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.72"/>
+      </g>
+      <g class="crest-bob" style="animation-delay:3.0s">
+        
+      <polygon points="0,-13 3.6,-4.4 13,-3.6 5.8,2.6 8,12 0,7 -8,12 -5.8,2.6 -13,-3.6 -3.6,-4.4" fill="#FFD166"/>
+      <circle cx="0" cy="0" r="3" fill="#0b0f19"/>
+    
+      </g>
+    </g>
+
+    <!-- Title & Tier Pill -->
+    <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#f8fafc">STARSTRUCK</text>
+    <rect x="208" y="15" width="56" height="17" rx="4" fill="#FFD166" opacity="0.16" stroke="#FFD166" stroke-width="0.9"/>
+    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#FFD166" text-anchor="middle">QUEST</text>
+
+    <!-- Live Metric Subtitle -->
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#94a3b8">5 / 16 Stars • Next: Bronze</text>
+
+    <!-- Animated XP Progress Bar -->
+    <g transform="translate(70, 68)">
+      <rect x="0" y="0" width="186" height="7" rx="3.5" fill="#1e293b"/>
+      <rect x="0" y="0" width="58.1" height="7" rx="3.5" fill="url(#ach-g-4)"/>
+      <text x="186" y="19" class="mono" font-size="8.5" font-weight="700" fill="#FFD166" text-anchor="end">31%</text>
+      <text x="0" y="19" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8">STATUS // IN PROGRESS</text>
+    </g>
+  </g>  <g transform="translate(602, 160)" opacity="1">
+    <rect x="0" y="0" width="276" height="96" rx="10" fill="#0f172a" stroke="#243047" stroke-width="1.5"/>
+    <g clip-path="url(#ach-clip-5)">
+      <rect x="0" y="0" width="276" height="3" fill="url(#ach-g-5)"/>
+      <rect x="-80" y="-10" width="46" height="120" fill="url(#holo-sheen)" opacity="0.14" class="sheen" style="animation-delay:3.75s"/>
+    </g>
+
+    <!-- Animated Emblem Crest -->
+    <g transform="translate(36, 50)">
+      <circle cx="0" cy="0" r="24" fill="#22c55e" opacity="0.11"/>
+      <g class="crest-spin" style="animation-delay:3.75s">
+        <circle cx="0" cy="0" r="22" fill="none" stroke="#22c55e" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.72"/>
+      </g>
+      <g class="crest-bob" style="animation-delay:3.75s">
+        
+      <path d="M -11 5 L -9 -6 L -3 0 L 0 -10 L 3 0 L 9 -6 L 11 5 Z" fill="#22c55e"/>
+      <rect x="-10" y="7" width="20" height="3.2" rx="1.5" fill="#00F5D4"/>
+    
+      </g>
+    </g>
+
+    <!-- Title & Tier Pill -->
+    <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#f8fafc">HYPER RANK S+</text>
+    <rect x="208" y="15" width="56" height="17" rx="4" fill="#22c55e" opacity="0.16" stroke="#22c55e" stroke-width="0.9"/>
+    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#22c55e" text-anchor="middle">LVL 25</text>
+
+    <!-- Live Metric Subtitle -->
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#94a3b8">LVL 25 • 1,299 Arcade XP</text>
+
+    <!-- Animated XP Progress Bar -->
+    <g transform="translate(70, 68)">
+      <rect x="0" y="0" width="186" height="7" rx="3.5" fill="#1e293b"/>
+      <rect x="0" y="0" width="126.5" height="7" rx="3.5" fill="url(#ach-g-5)"/>
+      <text x="186" y="19" class="mono" font-size="8.5" font-weight="700" fill="#22c55e" text-anchor="end">68%</text>
+      <text x="0" y="19" class="mono" font-size="8.5" font-weight="700" fill="#94a3b8">STATUS // ACTIVE</text>
+    </g>
+  </g>
+</svg>
