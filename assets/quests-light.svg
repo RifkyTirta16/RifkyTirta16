@@ -2,51 +2,76 @@
   <defs>
     <linearGradient id="quest-scan" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#0284c7" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#0284c7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="q-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="quest-frame-clip">
       <rect x="4" y="40" width="892" height="194" rx="12"/>
     </clipPath>
+    <clipPath id="q-clip-0"><rect x="0" y="0" width="420" height="82" rx="10"/></clipPath><clipPath id="q-clip-1"><rect x="0" y="0" width="420" height="82" rx="10"/></clipPath><clipPath id="q-clip-2"><rect x="0" y="0" width="420" height="82" rx="10"/></clipPath><clipPath id="q-clip-3"><rect x="0" y="0" width="420" height="82" rx="10"/></clipPath>
   </defs>
 
   <style>
     .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Courier New', monospace; }
-    .q-ping { animation: q-ping 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-    .q-scan { animation: q-scan 6.5s linear infinite; }
-    @keyframes q-ping { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
-    @keyframes q-scan { 0% { transform: translateY(-20px); } 100% { transform: translateY(230px); } }
+    .q-beam { animation: q-beam 4.0s linear infinite; }
+    .radar-spin { animation: r-spin 2.0s linear infinite; }
+    .q-ping { animation: q-ping 1.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .q-scan { animation: q-scan 2.8s linear infinite; }
+    .q-sheen { animation: q-sheen 2.8s ease-in-out infinite; }
+    .q-glow { animation: q-glow 2.0s ease-in-out infinite alternate; }
+    .spine-pulse { animation: sp-pulse 1.4s ease-in-out infinite alternate; }
+    @keyframes q-beam { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -2220; } }
+    @keyframes r-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes q-ping { 0% { transform: scale(0.7); opacity: 0.95; } 100% { transform: scale(2.8); opacity: 0; } }
+    @keyframes q-scan { 0% { transform: translateY(-38px); } 100% { transform: translateY(236px); } }
+    @keyframes q-sheen { 0% { transform: translateX(0px) skewX(-22deg); } 65%, 100% { transform: translateX(620px) skewX(-22deg); } }
+    @keyframes q-glow { 0% { opacity: 0.16; } 100% { opacity: 0.65; } }
+    @keyframes sp-pulse { 0% { opacity: 0.55; } 100% { opacity: 1; } }
   </style>
 
-  <!-- Outer Frame -->
+  <!-- Outer Frame + Racing Cyan Beam -->
   <rect x="4" y="4" width="892" height="230" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="4" y="4" width="892" height="230" rx="14" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="170 2050" stroke-linecap="round" class="q-beam"/>
   <rect x="4" y="4" width="892" height="36" rx="14" fill="#f8fafc"/>
   <rect x="4" y="26" width="892" height="14" fill="#f8fafc"/>
   <line x1="4" y1="40" x2="896" y2="40" stroke="#cbd5e1" stroke-width="1"/>
 
-  <!-- Header -->
+  <!-- Header + Live Spinning Radar Dish -->
   <circle cx="24" cy="22" r="4" fill="#0284c7"/>
   <text x="38" y="26" class="mono" font-size="11.5" font-weight="900" fill="#0284c7" letter-spacing="1.1">FEATURED QUESTS // LIVE REPO RADAR</text>
-  <text x="876" y="25.5" class="mono" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">4 FLAGSHIP REPOS • AUTO-SYNCED</text>
-
-  <!-- Subtle Cyber Scanline across cards -->
-  <g clip-path="url(#quest-frame-clip)">
-    <rect x="4" y="40" width="892" height="24" fill="url(#quest-scan)" opacity="0.04" class="q-scan"/>
+  <text x="844" y="25.5" class="mono" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">4 FLAGSHIP REPOS • SCANNING</text>
+  <g transform="translate(866, 22)">
+    <circle cx="0" cy="0" r="10.5" fill="#0284c7" opacity="0.1" stroke="#0284c7" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="5.5" fill="none" stroke="#0284c7" stroke-width="0.7" opacity="0.5"/>
+    <g class="radar-spin">
+      <path d="M 0 0 L 0 -10 A 10 10 0 0 1 8.6 -5 Z" fill="#0284c7" opacity="0.75"/>
+      <line x1="0" y1="0" x2="0" y2="-10" stroke="#0284c7" stroke-width="1.6"/>
+    </g>
+    <circle cx="0" cy="0" r="1.8" fill="#15803d"/>
   </g>
 
   <!-- 2x2 Flagship Repo Cards -->
   <g transform="translate(22, 50)">
     <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="10" width="4" height="62" rx="2" fill="#e11d48"/>
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="none" stroke="#e11d48" stroke-width="1.5" class="q-glow" style="animation-delay:0.00s"/>
+    <g clip-path="url(#q-clip-0)">
+      <rect x="-120" y="-10" width="80" height="106" fill="url(#q-sheen)" opacity="0.35" class="q-sheen" style="animation-delay:0.00s"/>
+    </g>
+    <rect x="0" y="10" width="4.5" height="62" rx="2.2" fill="#e11d48" class="spine-pulse" style="animation-delay:0.00s"/>
 
-    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <!-- Top row: Double Sonar Status Ping + Repo Name + Lang Pill + Stars -->
     <g transform="translate(18, 22)">
-      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:0.00s"/>
-      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
-      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Asteria — AI &amp; Whale Terminal</text>
+      <circle cx="0" cy="-3" r="4.5" fill="none" stroke="#15803d" stroke-width="1.6" class="q-ping" style="animation-delay:0.00s"/>
+      <circle cx="0" cy="-3" r="3.2" fill="#15803d"/>
+      <text x="12" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Asteria — AI &amp; Whale Terminal</text>
     </g>
 
-    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#e11d48" opacity="0.16" stroke="#e11d48" stroke-width="0.9"/>
+    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#e11d48" opacity="0.2" stroke="#e11d48" stroke-width="1"/>
     <text x="336.0" y="23" class="mono" font-size="9" font-weight="800" fill="#e11d48" text-anchor="middle">C++</text>
     <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
 
@@ -58,16 +83,20 @@
     <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-12-27</text>
   </g>  <g transform="translate(458, 50)">
     <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="10" width="4" height="62" rx="2" fill="#2563eb"/>
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="none" stroke="#2563eb" stroke-width="1.5" class="q-glow" style="animation-delay:-0.65s"/>
+    <g clip-path="url(#q-clip-1)">
+      <rect x="-120" y="-10" width="80" height="106" fill="url(#q-sheen)" opacity="0.35" class="q-sheen" style="animation-delay:-0.65s"/>
+    </g>
+    <rect x="0" y="10" width="4.5" height="62" rx="2.2" fill="#2563eb" class="spine-pulse" style="animation-delay:-0.65s"/>
 
-    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <!-- Top row: Double Sonar Status Ping + Repo Name + Lang Pill + Stars -->
     <g transform="translate(18, 22)">
-      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:0.55s"/>
-      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
-      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">ZakatChain</text>
+      <circle cx="0" cy="-3" r="4.5" fill="none" stroke="#15803d" stroke-width="1.6" class="q-ping" style="animation-delay:-0.65s"/>
+      <circle cx="0" cy="-3" r="3.2" fill="#15803d"/>
+      <text x="12" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">ZakatChain</text>
     </g>
 
-    <rect x="283.0" y="11" width="81.0" height="18" rx="4" fill="#2563eb" opacity="0.16" stroke="#2563eb" stroke-width="0.9"/>
+    <rect x="283.0" y="11" width="81.0" height="18" rx="4" fill="#2563eb" opacity="0.2" stroke="#2563eb" stroke-width="1"/>
     <text x="323.5" y="23" class="mono" font-size="9" font-weight="800" fill="#2563eb" text-anchor="middle">TypeScript</text>
     <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
 
@@ -79,16 +108,20 @@
     <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-12-23</text>
   </g>  <g transform="translate(22, 144)">
     <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="10" width="4" height="62" rx="2" fill="#7e22ce"/>
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="none" stroke="#7e22ce" stroke-width="1.5" class="q-glow" style="animation-delay:-1.30s"/>
+    <g clip-path="url(#q-clip-2)">
+      <rect x="-120" y="-10" width="80" height="106" fill="url(#q-sheen)" opacity="0.35" class="q-sheen" style="animation-delay:-1.30s"/>
+    </g>
+    <rect x="0" y="10" width="4.5" height="62" rx="2.2" fill="#7e22ce" class="spine-pulse" style="animation-delay:-1.30s"/>
 
-    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <!-- Top row: Double Sonar Status Ping + Repo Name + Lang Pill + Stars -->
     <g transform="translate(18, 22)">
-      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:1.10s"/>
-      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
-      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Smart Onboarding Buddy</text>
+      <circle cx="0" cy="-3" r="4.5" fill="none" stroke="#15803d" stroke-width="1.6" class="q-ping" style="animation-delay:-1.30s"/>
+      <circle cx="0" cy="-3" r="3.2" fill="#15803d"/>
+      <text x="12" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Smart Onboarding Buddy</text>
     </g>
 
-    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#7e22ce" opacity="0.16" stroke="#7e22ce" stroke-width="0.9"/>
+    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#7e22ce" opacity="0.2" stroke="#7e22ce" stroke-width="1"/>
     <text x="336.0" y="23" class="mono" font-size="9" font-weight="800" fill="#7e22ce" text-anchor="middle">Python</text>
     <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
 
@@ -100,16 +133,20 @@
     <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-11-30</text>
   </g>  <g transform="translate(458, 144)">
     <rect x="0" y="0" width="420" height="82" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-    <rect x="0" y="10" width="4" height="62" rx="2" fill="#F7931A"/>
+    <rect x="0" y="0" width="420" height="82" rx="10" fill="none" stroke="#F7931A" stroke-width="1.5" class="q-glow" style="animation-delay:-1.95s"/>
+    <g clip-path="url(#q-clip-3)">
+      <rect x="-120" y="-10" width="80" height="106" fill="url(#q-sheen)" opacity="0.35" class="q-sheen" style="animation-delay:-1.95s"/>
+    </g>
+    <rect x="0" y="10" width="4.5" height="62" rx="2.2" fill="#F7931A" class="spine-pulse" style="animation-delay:-1.95s"/>
 
-    <!-- Top row: Status ping + Repo Name + Lang Pill + Stars -->
+    <!-- Top row: Double Sonar Status Ping + Repo Name + Lang Pill + Stars -->
     <g transform="translate(18, 22)">
-      <circle cx="0" cy="-3" r="4" fill="#15803d" opacity="0.28" class="q-ping" style="animation-delay:1.65s"/>
-      <circle cx="0" cy="-3" r="2.8" fill="#15803d"/>
-      <text x="11" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Jarvisbot</text>
+      <circle cx="0" cy="-3" r="4.5" fill="none" stroke="#15803d" stroke-width="1.6" class="q-ping" style="animation-delay:-1.95s"/>
+      <circle cx="0" cy="-3" r="3.2" fill="#15803d"/>
+      <text x="12" y="1" class="mono" font-size="12" font-weight="900" fill="#0f172a">Jarvisbot</text>
     </g>
 
-    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#F7931A" opacity="0.16" stroke="#F7931A" stroke-width="0.9"/>
+    <rect x="308.0" y="11" width="56.0" height="18" rx="4" fill="#F7931A" opacity="0.2" stroke="#F7931A" stroke-width="1"/>
     <text x="336.0" y="23" class="mono" font-size="9" font-weight="800" fill="#F7931A" text-anchor="middle">Python</text>
     <text x="406" y="23" class="mono" font-size="10" font-weight="800" fill="#b45309" text-anchor="end">★ 1</text>
 
@@ -119,5 +156,10 @@
     <!-- Footer Stack + Live Push Date -->
     <text x="18" y="67" class="mono" font-size="9" font-weight="700" fill="#F7931A">Python • Automation • CLI Assistant</text>
     <text x="406" y="67" class="mono" font-size="8.5" font-weight="600" fill="#475569" text-anchor="end">SYNC 2026-07-09</text>
+  </g>
+
+  <!-- Bright Cyber Laser Scan-Beam sweeping across the Quest Deck -->
+  <g clip-path="url(#quest-frame-clip)">
+    <rect x="4" y="40" width="892" height="34" fill="url(#quest-scan)" opacity="0.14" class="q-scan"/>
   </g>
 </svg>
