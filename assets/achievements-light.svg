@@ -12,7 +12,7 @@
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="ach-g-0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="ach-g-1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F7931A"/><stop offset="100%" stop-color="#b45309"/></linearGradient><linearGradient id="ach-g-2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#F7931A"/></linearGradient><linearGradient id="ach-g-3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e11d48"/><stop offset="100%" stop-color="#F7931A"/></linearGradient><linearGradient id="ach-g-4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#0284c7"/></linearGradient><linearGradient id="ach-g-5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#15803d"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
-    <clipPath id="ach-clip-0"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-0"><rect x="0" y="0" width="69.8" height="8" rx="4"/></clipPath><clipPath id="ach-clip-1"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-1"><rect x="0" y="0" width="186.0" height="8" rx="4"/></clipPath><clipPath id="ach-clip-2"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-2"><rect x="0" y="0" width="186.0" height="8" rx="4"/></clipPath><clipPath id="ach-clip-3"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-3"><rect x="0" y="0" width="173.4" height="8" rx="4"/></clipPath><clipPath id="ach-clip-4"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-4"><rect x="0" y="0" width="142.6" height="8" rx="4"/></clipPath><clipPath id="ach-clip-5"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-5"><rect x="0" y="0" width="183.2" height="8" rx="4"/></clipPath>
+    <clipPath id="ach-clip-0"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-0"><rect x="0" y="0" width="69.8" height="8" rx="4"/></clipPath><clipPath id="ach-clip-1"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-1"><rect x="0" y="0" width="186.0" height="8" rx="4"/></clipPath><clipPath id="ach-clip-2"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-2"><rect x="0" y="0" width="186.0" height="8" rx="4"/></clipPath><clipPath id="ach-clip-3"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-3"><rect x="0" y="0" width="178.9" height="8" rx="4"/></clipPath><clipPath id="ach-clip-4"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-4"><rect x="0" y="0" width="142.6" height="8" rx="4"/></clipPath><clipPath id="ach-clip-5"><rect x="0" y="0" width="276" height="96" rx="10"/></clipPath><clipPath id="ach-bar-5"><rect x="0" y="0" width="133.9" height="8" rx="4"/></clipPath>
   </defs>
 
   <style>
@@ -224,16 +224,16 @@
     <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#e11d48" text-anchor="middle">EPIC</text>
 
     <!-- Live Metric Subtitle -->
-    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#475569">11d Streak • 466/500 1Y</text>
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#475569">11d Streak • 481/500 1Y</text>
 
     <!-- Animated Energy-Stream Progress Bar -->
     <g transform="translate(70, 67)">
       <rect x="0" y="0" width="186" height="8" rx="4" fill="#e2e8f0"/>
-      <rect x="0" y="0" width="173.4" height="8" rx="4" fill="url(#ach-g-3)"/>
+      <rect x="0" y="0" width="178.9" height="8" rx="4" fill="url(#ach-g-3)"/>
       <g clip-path="url(#ach-bar-3)">
         <rect x="-60" y="0" width="52" height="8" fill="url(#bar-shine)" class="bar-stream" style="animation-delay:-1.35s"/>
       </g>
-      <text x="186" y="20" class="mono" font-size="8.5" font-weight="800" fill="#e11d48" text-anchor="end">93%</text>
+      <text x="186" y="20" class="mono" font-size="8.5" font-weight="800" fill="#e11d48" text-anchor="end">96%</text>
       <text x="0" y="20" class="mono" font-size="8.5" font-weight="700" fill="#475569">STATUS // UNLOCKED</text>
     </g>
   </g>  <g transform="translate(312, 160)">
@@ -309,19 +309,19 @@
     <!-- Title & Tier Pill -->
     <text x="70" y="28" class="mono" font-size="11.5" font-weight="900" fill="#0f172a">HYPER RANK S+</text>
     <rect x="208" y="15" width="56" height="17" rx="4" fill="#15803d" opacity="0.2" stroke="#15803d" stroke-width="1"/>
-    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#15803d" text-anchor="middle">LVL 27</text>
+    <text x="236.0" y="26.5" class="mono" font-size="8.5" font-weight="800" fill="#15803d" text-anchor="middle">LVL 28</text>
 
     <!-- Live Metric Subtitle -->
-    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#475569">LVL 27 • 1,397 XP • 5★</text>
+    <text x="70" y="50" class="mono" font-size="9.5" font-weight="600" fill="#475569">LVL 28 • 1,412 XP • 5★</text>
 
     <!-- Animated Energy-Stream Progress Bar -->
     <g transform="translate(70, 67)">
       <rect x="0" y="0" width="186" height="8" rx="4" fill="#e2e8f0"/>
-      <rect x="0" y="0" width="183.2" height="8" rx="4" fill="url(#ach-g-5)"/>
+      <rect x="0" y="0" width="133.9" height="8" rx="4" fill="url(#ach-g-5)"/>
       <g clip-path="url(#ach-bar-5)">
         <rect x="-60" y="0" width="52" height="8" fill="url(#bar-shine)" class="bar-stream" style="animation-delay:-2.25s"/>
       </g>
-      <text x="186" y="20" class="mono" font-size="8.5" font-weight="800" fill="#15803d" text-anchor="end">98%</text>
+      <text x="186" y="20" class="mono" font-size="8.5" font-weight="800" fill="#15803d" text-anchor="end">72%</text>
       <text x="0" y="20" class="mono" font-size="8.5" font-weight="700" fill="#475569">STATUS // UNLOCKED</text>
     </g>
   </g>
